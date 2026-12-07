@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>XR 智慧眼鏡 AR 展示</title>
+
+    <!-- 載入 A-Frame -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+    <!-- 載入 MindAR -->
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <a-scene
+        mindar-image="imageTargetSrc: ./targets/targets.mind;"
+        color-space="sRGB"
+        renderer="colorManagement: true;"
+        vr-mode-ui="enabled: false"
+        device-orientation-permission-ui="enabled: false">
+
+        <!-- 載入眼鏡模型 -->
+        <a-assets>
+            <a-asset-item
+                id="glasses"
+                src="./models/glasses.glb">
+            </a-asset-item>
+        </a-assets>
+
+        <!-- AR 相機 -->
+        <a-camera
+            position="0 0 0"
+            look-controls="enabled: false">
+        </a-camera>
+
+        <!-- 辨識簡報 -->
+        <a-entity mindar-image-target="targetIndex: 0">
+
+            <!-- 環境燈光 -->
+            <a-light
+                type="ambient"
+                intensity="1">
+            </a-light>
+
+            <!-- 智慧眼鏡 -->
+            <a-gltf-model
+                id="glassesModel"
+                src="#glasses"
+                position="0 0 0.2"
+                rotation="0 0 0"
+                scale="1 1 1">
+            </a-gltf-model>
+
+        </a-entity>
+
+    </a-scene>
+
+</body>
+
+</html>
