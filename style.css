@@ -10,3 +10,689 @@ html, body, canvas {
     user-select: none;
     overscroll-behavior: none;
 }
+/* AR 模型鎖定按鈕 */
+
+#lockButton {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+
+    padding: 14px 28px;
+    border: none;
+    border-radius: 25px;
+
+    background: #526B57;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#lockButton:disabled {
+    background: #777777;
+    opacity: 0.7;
+    cursor: default;
+}
+
+/* 獨立 3D 觀察介面 */
+
+#viewerPanel {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+
+    background: #F3F1E8;
+    color: #34483A;
+}
+
+#lockedModel {
+    width: 100%;
+    height: 100%;
+}
+
+.viewerHeader {
+    position: absolute;
+    top: 25px;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.viewerHint {
+    position: absolute;
+    bottom: 110px;
+    width: 100%;
+
+    text-align: center;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+#unlockButton {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 14px 28px;
+    border: none;
+    border-radius: 25px;
+
+    background: #526B57;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 10;
+}
+/* 3D 模型操作按鈕 */
+
+.viewerControls {
+    position: absolute;
+    bottom: 105px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    gap: 12px;
+    z-index: 20;
+}
+
+.viewerControls button {
+    padding: 12px 20px;
+
+    border: 1px solid #526B57;
+    border-radius: 25px;
+
+    background: #F3F1E8;
+    color: #526B57;
+
+    font-size: 14px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.viewerControls button.active {
+    background: #526B57;
+    color: white;
+}
+
+.viewerHint {
+    bottom: 165px;
+}
+/* ===== 3D 互動熱點 ===== */
+
+.Hotspot {
+    position: relative;
+
+    width: 18px;
+    height: 18px;
+
+    border: 3px solid white;
+    border-radius: 50%;
+
+    background: #526B57;
+
+    box-shadow: 0 0 0 5px rgba(82, 107, 87, 0.25);
+
+    cursor: pointer;
+    padding: 0;
+
+    transition: opacity 0.2s;
+}
+
+.Hotspot:not([data-visible]) {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.HotspotAnnotation {
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    padding: 7px 12px;
+    border-radius: 8px;
+
+    background: rgba(52, 72, 58, 0.92);
+    color: white;
+
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.Hotspot.active {
+    background: #D5AB65;
+
+    box-shadow: 0 0 0 6px rgba(213, 171, 101, 0.35);
+}
+
+
+/* ===== 零件資訊面板 ===== */
+
+#partPanel {
+    display: none;
+
+    position: absolute;
+    bottom: 190px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(85%, 420px);
+    box-sizing: border-box;
+
+    padding: 22px;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border: 1px solid #CBD5C7;
+    border-radius: 20px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+
+    color: #34483A;
+
+    z-index: 50;
+}
+
+#partEnglish {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #728974;
+}
+
+#partTitle {
+    margin: 8px 0;
+    font-size: 23px;
+}
+
+#partDescription {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+#partFlow {
+    padding: 12px;
+
+    background: #E4EADF;
+    border-radius: 10px;
+
+    font-size: 13px;
+    text-align: center;
+}
+
+#closePartButton {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+
+    width: 36px;
+    height: 36px;
+
+    border: none;
+    background: transparent;
+
+    color: #526B57;
+    font-size: 26px;
+
+    cursor: pointer;
+}
+
+.partNotice {
+    font-size: 11px;
+    color: #888888;
+    text-align: center;
+    margin-bottom: 0;
+}
+/* ===== 感測器動畫容器 ===== */
+
+#partAnimation {
+    width: 100%;
+    height: 160px;
+
+    margin: 12px 0;
+
+    background: #172B26;
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+#partAnimation svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ===== 攝影機掃描動畫 ===== */
+
+.scanLine {
+    animation: cameraScan 2s ease-in-out infinite;
+}
+
+@keyframes cameraScan {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: translateY(65px);
+        opacity: 1;
+    }
+}
+
+
+/* ===== 麥克風聲波動畫 ===== */
+
+.soundWave {
+    transform-origin: 150px 80px;
+    animation: soundExpand 2.4s linear infinite;
+}
+
+.soundWave:nth-child(2) {
+    animation-delay: 0.8s;
+}
+
+.soundWave:nth-child(3) {
+    animation-delay: 1.6s;
+}
+
+@keyframes soundExpand {
+    0% {
+        transform: scale(0.3);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+}
+
+
+/* ===== IMU 姿態動畫 ===== */
+
+.imuAxes {
+    transform-origin: 150px 80px;
+    animation: imuRotate 3s ease-in-out infinite;
+}
+
+@keyframes imuRotate {
+    0%, 100% {
+        transform: rotate(-20deg);
+    }
+
+    50% {
+        transform: rotate(20deg);
+    }
+}
+
+
+/* ===== 處理器資料流動畫 ===== */
+
+.dataFlow {
+    stroke-dasharray: 8 12;
+    animation: dataTransfer 1s linear infinite;
+}
+
+@keyframes dataTransfer {
+    to {
+        stroke-dashoffset: -40;
+    }
+}
+
+.processorChip {
+    animation: chipPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes chipPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+
+/* ===== 資訊面板尺寸調整 ===== */
+
+#partPanel {
+    max-height: 55vh;
+    max-height: 55dvh;
+    overflow-y: auto;
+    touch-action: pan-y;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #partAnimation * {
+        animation: none !important;
+    }
+}
+/* ===== XR 全域設計系統 ===== */
+
+:root {
+    --primary: #526B57;
+    --dark: #34483A;
+    --background: #F3F1E8;
+    --secondary: #E4EADF;
+    --accent: #D5AB65;
+}
+
+body,
+button {
+    font-family:
+        "M PLUS Rounded 1c",
+        "Noto Sans TC",
+        sans-serif;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:active:not(:disabled) {
+    filter: brightness(0.92);
+}
+
+
+/* ===== AR 掃描介面 ===== */
+
+#arInterface {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    pointer-events: none;
+}
+
+.arHeader {
+    position: absolute;
+    top: calc(24px + env(safe-area-inset-top));
+    left: 20px;
+
+    padding: 16px 20px;
+
+    color: var(--dark);
+    background: rgba(243, 241, 232, 0.88);
+
+    backdrop-filter: blur(15px);
+    border-radius: 18px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+}
+
+.arTitle,
+.viewerTitle {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 4px 0;
+}
+
+.arSubtitle {
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* ===== 辨識狀態 ===== */
+
+#trackingStatus {
+    position: absolute;
+    top: calc(145px + env(safe-area-inset-top));
+    left: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 15px;
+
+    background: rgba(30, 45, 35, 0.8);
+    color: white;
+
+    border-radius: 25px;
+    font-size: 12px;
+}
+
+#statusDot {
+    width: 8px;
+    height: 8px;
+
+    background: #D5AB65;
+    border-radius: 50%;
+
+    animation: statusPulse 1.5s infinite;
+}
+
+#trackingStatus.detected #statusDot {
+    background: #A8E6A3;
+    animation: none;
+}
+
+@keyframes statusPulse {
+    50% {
+        opacity: 0.3;
+    }
+}
+
+
+/* ===== 掃描定位框 ===== */
+
+#scanFrame {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 80%;
+    max-width: 500px;
+    height: 30%;
+
+    transform: translate(-50%, -50%);
+
+    transition: opacity 0.3s;
+}
+
+.corner {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+
+    border: 3px solid white;
+}
+
+.topLeft {
+    top: 0;
+    left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-top-left-radius: 12px;
+}
+
+.topRight {
+    top: 0;
+    right: 0;
+    border-left: 0;
+    border-bottom: 0;
+    border-top-right-radius: 12px;
+}
+
+.bottomLeft {
+    bottom: 0;
+    left: 0;
+    border-right: 0;
+    border-top: 0;
+    border-bottom-left-radius: 12px;
+}
+
+.bottomRight {
+    bottom: 0;
+    right: 0;
+    border-left: 0;
+    border-top: 0;
+    border-bottom-right-radius: 12px;
+}
+
+#scanHint {
+    position: absolute;
+    bottom: 115px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    padding: 10px 18px;
+
+    background: rgba(30, 45, 35, 0.75);
+    color: white;
+
+    border-radius: 20px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+
+/* ===== 3D 觀察模式 ===== */
+
+#viewerPanel {
+    background: radial-gradient(
+        ellipse at 50% 40%,
+        #FFFFFF 0%,
+        #F3F1E8 40%,
+        #D5DFD1 100%
+    );
+}
+
+.viewerHeader {
+    top: calc(25px + env(safe-area-inset-top));
+}
+
+.viewerBadge {
+    display: inline-block;
+
+    padding: 6px 14px;
+    margin-top: 8px;
+
+    background: #DCE7D8;
+    color: var(--primary);
+
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+
+/* ===== 操作按鈕 ===== */
+
+#lockButton,
+#unlockButton {
+    min-height: 48px;
+
+    background: var(--primary);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+
+    font-weight: 500;
+
+    transition: background 0.2s;
+}
+
+#lockButton:disabled {
+    background: #777777;
+    box-shadow: none;
+}
+
+.viewerControls button {
+    min-height: 44px;
+
+    background: rgba(255, 255, 255, 0.75);
+
+    backdrop-filter: blur(12px);
+
+    transition: background 0.2s;
+}
+
+.viewerControls button.active {
+    background: var(--primary);
+    color: white;
+}
+
+
+/* ===== 資訊面板玻璃質感 ===== */
+
+#partPanel {
+    background: rgba(255, 255, 255, 0.92);
+
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+
+    box-shadow: 0 10px 35px rgba(52, 72, 58, 0.15);
+
+    animation: panelAppear 0.25s ease-out;
+}
+
+@keyframes panelAppear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+
+/* ===== 手機適應 ===== */
+
+@media (max-width: 480px) {
+
+    .arTitle,
+    .viewerTitle {
+        font-size: 23px;
+    }
+
+    .viewerControls button {
+        padding: 10px 16px;
+    }
+
+    #partPanel {
+        width: 90%;
+        padding: 18px;
+    }
+
+    #partDescription {
+        font-size: 14px;
+    }
+
+    .HotspotAnnotation {
+        font-size: 11px;
+        padding: 6px 9px;
+    }
+
+    #partAnimation {
+        height: 130px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #statusDot,
+    #partPanel {
+        animation: none;
+    }
+}

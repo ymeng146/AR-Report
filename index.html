@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 
+<script type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js">
+</script>
+
+<link rel="preconnect"
+    href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    rel="stylesheet">
 <head>
     <meta charset="UTF-8">
 
@@ -62,7 +76,185 @@
         </a-entity>
 
     </a-scene>
-    <script src="./script.js"></script>
+    <!-- AR 掃描介面 -->
+
+<div id="arInterface">
+
+    <div class="arHeader">
+
+        <div class="eyebrow">
+            EXTENDED REALITY
+        </div>
+
+        <div class="arTitle">
+            智慧眼鏡探索
+        </div>
+
+        <div class="arSubtitle">
+            ANDROID XR · INTERACTIVE EXPERIENCE
+        </div>
+
+    </div>
+
+    <div id="trackingStatus">
+        <span id="statusDot"></span>
+        <span id="statusText">等待辨識簡報</span>
+    </div>
+
+    <div id="scanFrame">
+        <span class="corner topLeft"></span>
+        <span class="corner topRight"></span>
+        <span class="corner bottomLeft"></span>
+        <span class="corner bottomRight"></span>
+    </div>
+
+    <div id="scanHint">
+        請將鏡頭對準第 8 頁簡報
+    </div>
+
+</div>
+
+    <!-- AR 模式操作按鈕 -->
+<button id="lockButton" disabled>
+    請先掃描簡報
+</button>
+
+<!-- 獨立 3D 觀察模式 -->
+<div id="viewerPanel">
+
+    <div class="viewerHeader">
+
+    <div class="eyebrow">
+        EXTENDED REALITY
+    </div>
+
+    <div class="viewerTitle">
+        智慧眼鏡探索
+    </div>
+
+    <div class="viewerBadge">
+        ● 3D 觀察模式
+    </div>
+
+</div>
+
+    <model-viewer
+    id="lockedModel"
+    src="./models/glasses.glb"
+    camera-controls
+    touch-action="none"
+    shadow-intensity="1"
+    exposure="1"
+    tone-mapping="neutral"
+    interaction-prompt="none"
+    camera-orbit="0deg 75deg 105%"
+    field-of-view="30deg"
+    rotation-per-second="25deg"
+    auto-rotate-delay="0">
+
+    <!-- 攝影機 -->
+    <button
+        class="Hotspot"
+        slot="hotspot-camera"
+        data-part="camera"
+        data-position="0.3784968114365399m 0.18684631287399767m -0.0683516122878665m"
+        data-normal="0.4647078580885837m -0.15603887095408184m 0.8716068364704905m"
+        data-visibility-attribute="visible">
+
+        <span class="HotspotAnnotation">攝影機</span>
+
+    </button>
+
+    <!-- 麥克風 -->
+    <button
+        class="Hotspot"
+        slot="hotspot-microphone"
+        data-part="microphone"
+        data-position="0.32528544740775367m 0.033903983077927746m -0.05637134493320892m"
+        data-normal="0.38758916414706257m -0.22972918107842163m 0.89274808495836m"
+        data-visibility-attribute="visible">
+
+        <span class="HotspotAnnotation">麥克風</span>
+
+    </button>
+
+    <!-- IMU 感測器 -->
+    <button
+        class="Hotspot"
+        slot="hotspot-imu"
+        data-part="imu"
+        data-position="-0.4652033445058213m 0.24133954261593277m -0.18092689189854771m"
+        data-normal="-0.9798865571378628m 0.007577069502334094m 0.19941144189404683m"
+        data-visibility-attribute="visible">
+
+        <span class="HotspotAnnotation">IMU 感測器</span>
+
+    </button>
+
+    <!-- 處理器 -->
+    <button
+        class="Hotspot"
+        slot="hotspot-processor"
+        data-part="processor"
+        data-position="0.2272881611641953m 0.23186116850662897m -1.0764938064819087m"
+        data-normal="-0.7943290330479652m 0.024096905330619346m 0.6070096592399267m"
+        data-visibility-attribute="visible">
+
+        <span class="HotspotAnnotation">處理器</span>
+
+    </button>
+
+</model-viewer>
+<!-- 零件資訊面板 -->
+
+<div id="partPanel">
+
+    <button id="closePartButton">×</button>
+
+    <div id="partEnglish"></div>
+
+    <h2 id="partTitle"></h2>
+
+    <p id="partDescription"></p>
+    
+    <p id="partDescription"></p>
+
+<!-- 感測器功能動畫 -->
+<div id="partAnimation"></div>
+
+<div id="partFlow"></div>
+
+    <div id="partFlow"></div>
+
+    <p class="partNotice">
+        零件位置與功能為原理示意
+    </p>
+
+</div>
+
+    <div class="viewerHint">
+        滑動旋轉・雙指縮放
+    </div>
+
+    <div class="viewerControls">
+
+    <button id="resetButton">
+        重置視角
+    </button>
+
+    <button id="rotateButton">
+        自動旋轉
+    </button>
+
+</div>
+
+    <button id="unlockButton">
+        返回 AR 掃描
+    </button>
+
+</div>
+
+<script src="./script.js"></script>
 
 </body>
 
